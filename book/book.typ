@@ -23,9 +23,13 @@
 //         subtitle? (none, content) - The subtitle of the book. Default: none.
 //         title-position? (alignment) - The position of the title. Default:
 //                 center + top.
+//         title-color? (color, gradient, tiling) - The color of the title font.
+//                 Default: black.
 //         author? (str, array) - The author(s) of the book. Default: ()
 //         author-position? (alignment) - The position of the author. Default:
 //                 center + bottom.
+//         author-color? (color, gradient, tiling) - The color of the author
+//                 font. Default: black.
 //         image? (none, path) - The image of the cover. Default: none.
 //         new-page? (str) - Whether to add a blank page before the cover.
 //                 Default: "odd"
@@ -107,16 +111,20 @@
     title,
     subtitle: none,
     title-position: center + top,
+    title-color: black,
     author: (),
     author-position: center + bottom,
+    author-color: black,
     image: none,
     new-page: "odd",
 ) = cover-impl.cover(
     title,
     subtitle,
     title-position,
+    title-color,
     author,
     author-position,
+    author-color,
     image,
     new-page,
 )

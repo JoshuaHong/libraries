@@ -17,8 +17,10 @@
     title,
     subtitle,
     title-position,
+    title-color,
     author,
     author-position,
+    author-color,
     image-path,
     new-page,
 ) = context {
@@ -40,14 +42,15 @@
         #place(
             title-position,
             v(cover-spacing(page))
-                + text(title, size: 5em, hyphenate: false)
+                + text(title, size: 5em, hyphenate: false, fill: title-color)
                 + if subtitle != none {
                     set par(justify: false, leading: 0.5em)
                     text(
                         subtitle,
                         style: "italic",
-                        hyphenate: false,
                         size: 2em,
+                        hyphenate: false,
+                        fill: title-color,
                     )
                 }
                 + v(cover-spacing(page)),
@@ -55,7 +58,12 @@
         #place(
             author-position,
             v(cover-spacing(page))
-                + text(get-authors(author), size: 3em)
+                + text(
+                    get-authors(author),
+                    size: 3em,
+                    hyphenate: false,
+                    fill: author-color,
+                )
                 + v(cover-spacing(page)),
         )]
 }
