@@ -16,7 +16,12 @@
         margin: margins,
     )
     set text(font: font, size: size)
-    set par(justify: true, first-line-indent: (amount: 1em, all: false))
+    set par(
+        leading: 0.65em,
+        spacing: 0.65em,
+        justify: true,
+        first-line-indent: (amount: 1em, all: false),
+    )
 
     it
     newpage("odd")
