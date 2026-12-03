@@ -7,6 +7,7 @@
     show outline: it => {
         show heading: it => {
             align(center, smallcaps(lower(it.body)))
+            linebreak()
         }
         it
     }
