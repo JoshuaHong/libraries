@@ -25,14 +25,22 @@
     headings.last().body
 }
 
-#let header() = context {
+#let header(header-odd, header-even, header-swap) = context {
     if is-heading-on-top() {
         return
     }
 
-    if calc.even(here().page()) {
-        align(center, smallcaps(lower(document.title)))
+    if calc.odd(here().page() + if header-swap { 1 } else { 0 }) {
+        if header-odd != auto {
+            header-odd
+        } else {
+            align(center, smallcaps(lower(get-heading())))
+        }
     } else {
-        align(center, smallcaps(lower(get-heading())))
+        if header-even != auto {
+            header-even
+        } else {
+            align(center, smallcaps(lower(document.title)))
+        }
     }
 }

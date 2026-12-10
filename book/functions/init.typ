@@ -4,13 +4,26 @@
 #import "utils/header.typ": header
 #import "utils/new-page.typ": newpage
 
-#let init(it, title, author, width, height, font, size, columns, margins) = {
+#let init(
+    it,
+    title,
+    author,
+    width,
+    height,
+    font,
+    size,
+    columns,
+    margins,
+    header-odd,
+    header-even,
+    header-swap,
+) = {
     set document(title: title, author: author)
     set page(
         width: width,
         height: height,
         numbering: "1",
-        header: header(),
+        header: header(header-odd, header-even, header-swap),
         footer: footer(),
         columns: columns,
         margin: margins,

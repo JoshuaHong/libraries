@@ -1,10 +1,10 @@
 // Create a book.
 //
 // Functions:
-//     init(it, title, author, width, height, font, size, columns, margins) -
-//             Initialize the book. Always ends on an even page and add a blank
-//             page at the end if necessary. For more information see:
-//             https://typst.app/docs.
+//     init(it, title, author, width, height, font, size, columns, margins,
+//             header-odd, header-even, header-swap) - Initialize the book.
+//             Always ends on an even page and add a blank page at the end if
+//             necessary. For more information see: https://typst.app/docs.
 //         it (content) - The content to which to apply the rules.
 //         title? (none, content) - The title of the book. Default: none.
 //         author? (str, array) - The author(s) of the book. Default: ().
@@ -17,6 +17,16 @@
 //         columns? (int) - The number of columns of text per page. Default: 1.
 //         margins? (auto, relative, dictionary) - The margins of the page.
 //                 Default: auto (2.5/21 * min(width, height)).
+//         header-odd? (none, auto, content) - The header of the odd-numbered
+//                 pages. Will only display the header if the chapter title is
+//                 not already at the top of the page. Default: auto (The
+//                 current chapter or part title).
+//         header-even? (none, auto, content) - The header of the even-numbered
+//                 pages. Will only display the header if the chapter title is
+//                 not already at the top of the page. Default: auto (The book
+//                 title).
+//         header-swap? (bool) - Whether to swap the odd and even-paged headers.
+//                 Default: false.
 //
 //     cover(title, subtitle, title-position, title-color, author,
 //             author-position, author-color, image, new-page) - Create the
@@ -96,6 +106,9 @@
     size: 10pt,
     columns: 1,
     margins: auto,
+    header-odd: auto,
+    header-even: auto,
+    header-swap: false,
 ) = init-impl.init(
     it,
     title,
@@ -106,6 +119,9 @@
     size,
     columns,
     margins,
+    header-odd,
+    header-even,
+    header-swap,
 )
 
 // Create the cover.
