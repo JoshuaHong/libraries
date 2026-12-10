@@ -1,9 +1,10 @@
 // Create a book.
 //
 // Functions:
-//     init(it, title, author, width, height, font) - Initialize the book.
-//             Always ends on an even page and add a blank page at the end if
-//             necessary. For more information see: https://typst.app/docs.
+//     init(it, title, author, width, height, font, size, columns, margins) -
+//             Initialize the book. Always ends on an even page and add a blank
+//             page at the end if necessary. For more information see:
+//             https://typst.app/docs.
 //         it (content) - The content to which to apply the rules.
 //         title? (none, content) - The title of the book. Default: none.
 //         author? (str, array) - The author(s) of the book. Default: ().
@@ -17,8 +18,9 @@
 //         margins? (auto, relative, dictionary) - The margins of the page.
 //                 Default: auto (2.5/21 * min(width, height)).
 //
-//     cover(title, subtitle, title-position, author, author-position, image,
-//             new-page) - Create the cover. Always starts on a new page.
+//     cover(title, subtitle, title-position, title-color, author,
+//             author-position, author-color, image, new-page) - Create the
+//             cover. Always starts on a new page.
 //         title (content) - The title of the book.
 //         subtitle? (none, content) - The subtitle of the book. Default: none.
 //         title-position? (alignment) - The position of the title. Default:
